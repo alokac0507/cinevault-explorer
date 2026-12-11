@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault — Complete Movie &amp; Web Series Encyclopedia</title>
+  <meta name="description" content="Explore any upcoming or past movie or web series: full summaries, characters &amp; cast, multi-source ratings, box office earnings, seasons &amp; episodes, awards, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="brandHome" aria-label="CineVault Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5" />
+            <polygon points="10,9.5 15,12 10,14.5" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">Cine<span>Vault</span></span>
+      </a>
+
+      <!-- Universal Search Bar -->
+      <form class="search-wrap" id="searchForm" role="search" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search any upcoming or past movie, web series, character, or director... (Press /)"
+          aria-label="Search movies and web series"
+        />
+        <kbd class="search-kbd" id="searchKbd">/</kbd>
+        <button type="submit" class="search-btn" id="searchSubmitBtn">Search</button>
+        <div class="search-dropdown hidden" id="searchDropdown" role="listbox"></div>
+      </form>
+
+      <!-- Right Actions -->
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="compareToggleBtn" title="Compare two titles side by side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span>Compare</span>
+          <span class="badge-count hidden" id="compareCount">0</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="watchlistTabBtn" title="View your saved Watchlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Watchlist</span>
+          <span class="badge-count" id="watchlistCount">0</span>
+        </button>
+
+        <button type="button" class="pill-btn accent-outline" id="apiSettingsBtn" title="Configure live data sources">
+          <span class="status-dot live"></span>
+          <span>Data Sources</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Sub-Navigation -->
+    <nav class="subnav" aria-label="Content Categories">
+      <div class="subnav-inner">
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <button class="cat-tab active" data-category="all" role="tab" aria-selected="true">All Titles</button>
+          <button class="cat-tab" data-category="upcoming" role="tab" aria-selected="false">
+            <span class="dot upcoming"></span> Upcoming Releases
+          </button>
+          <button class="cat-tab" data-category="movie" role="tab" aria-selected="false">Movies</button>
+          <button class="cat-tab" data-category="series" role="tab" aria-selected="false">Web Series</button>
+          <button class="cat-tab" data-category="boxoffice" role="tab" aria-selected="false">Top Box Office</button>
+          <button class="cat-tab" data-category="watchlist" role="tab" aria-selected="false">My Watchlist</button>
+        </div>
+
+        <div class="filter-controls">
+          <select id="genreFilter" class="select-input" aria-label="Filter by genre">
+            <option value="all">All Genres</option>
+          </select>
+          <select id="eraFilter" class="select-input" aria-label="Filter by release status">
+            <option value="all">All Eras</option>
+            <option value="upcoming">Upcoming Only</option>
+            <option value="2020s">2020s</option>
+            <option value="2010s">2010s</option>
+            <option value="classic">Pre-2010 Classics</option>
+          </select>
+          <select id="sortSelect" class="select-input" aria-label="Sort titles">
+            <option value="featured">Featured Order</option>
+            <option value="rating">Highest Rated</option>
+            <option value="earnings">Highest Earnings</option>
+            <option value="newest">Newest / Upcoming First</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- Hero Spotlight -->
+    <section class="hero-spotlight" id="heroSpotlight" aria-label="Featured Spotlight">
+      <!-- Populated dynamically by app.js -->
+    </section>
+
+    <!-- Live Search Status Banner (hidden unless searching) -->
+    <section class="search-banner hidden" id="searchBanner">
+      <div class="search-banner-info">
+        <h2 id="searchBannerTitle">Search Results</h2>
+        <p id="searchBannerSubtitle">Searching curated vault and live databases (Wikipedia, TVMaze, and configured APIs)...</p>
+      </div>
+      <div class="search-banner-actions">
+        <span class="source-pill" id="liveSourcesStatus">Live: TVMaze + Wikipedia</span>
+        <button type="button" class="ghost-btn" id="clearSearchBtn">Clear Search</button>
+      </div>
+    </section>
+
+    <!-- Catalog / Results Section -->
+    <section class="catalog-section" aria-label="Titles Catalog">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="catalogHeading">Explore Movies &amp; Web Series</h2>
+          <p class="section-sub" id="catalogSubheading">Click any title for full plot summary, characters, ratings, box office earnings, episodes &amp; trivia.</p>
+        </div>
+        <span class="result-count" id="resultCount">0 titles</span>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Cards rendered here -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🎬</div>
+        <h3 id="emptyTitle">No matching titles found</h3>
+        <p id="emptyDesc">Try searching for any movie or web series by name to fetch live info from Wikipedia &amp; TVMaze.</p>
+        <button type="button" class="primary-btn" id="emptyResetBtn">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full Title Dossier Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shell dossier-modal">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close details">&times;</button>
+      <div id="detailModalBody" class="dossier-content">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Side-by-Side Modal -->
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-shell compare-modal">
+      <div class="modal-header-bar">
+        <h2 id="compareModalTitle">Side-by-Side Comparison</h2>
+        <div class="modal-header-actions">
+          <button type="button" class="ghost-btn" id="clearCompareBtn">Clear All</button>
+          <button type="button" class="modal-close static" id="closeCompareModal" aria-label="Close comparison">&times;</button>
+        </div>
+      </div>
+      <div id="compareModalBody" class="compare-content"></div>
+    </div>
+  </div>
+
+  <!-- Live Data Sources / API Keys Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-shell settings-modal">
+      <div class="modal-header-bar">
+        <h2 id="settingsModalTitle">Live Data Sources &amp; API Settings</h2>
+        <button type="button" class="modal-close static" id="closeSettingsModal" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="settings-body">
+        <div class="source-status-card">
+          <h4>Always-On Built-In Live Sources (No Key Needed)</h4>
+          <ul>
+            <li><strong>Curated CineVault Catalog:</strong> Instant rich profiles for blockbuster movies, acclaimed web series &amp; upcoming 2026–2027 releases.</li>
+            <li><strong>TVMaze Live API:</strong> Unlimited live search for any TV &amp; web series, full cast/characters, seasons, episodes &amp; air dates.</li>
+            <li><strong>Wikipedia + Infobox Live Parser:</strong> Live search for <em>any</em> upcoming or past movie or web series — fetches plot summary, director, budget, box office earnings, cast &amp; release date.</li>
+          </ul>
+        </div>
+
+        <form id="apiKeysForm" class="api-form">
+          <h4>Optional Pro Enrichment Keys (Saved Locally in Your Browser)</h4>
+          <p class="form-hint">Adding a free TMDB or OMDb key unlocks official posters, YouTube trailers, streaming providers, IMDb/Rotten Tomatoes/Metacritic scores, and worldwide TMDB revenue data.</p>
+
+          <label class="field-label" for="tmdbKeyInput">
+            TMDB API Key (v3) or Read Access Token (v4)
+            <span class="field-sub">Free at themoviedb.org/settings/api</span>
+          </label>
+          <input type="password" id="tmdbKeyInput" class="text-input" placeholder="Paste TMDB API Key or Bearer Token (optional)" />
+
+          <label class="field-label" for="omdbKeyInput">
+            OMDb API Key (IMDb, Rotten Tomatoes &amp; Box Office)
+            <span class="field-sub">Free at omdbapi.com/apikey.aspx</span>
+          </label>
+          <input type="password" id="omdbKeyInput" class="text-input" placeholder="Paste OMDb API Key (optional)" />
+
+          <div class="form-actions">
+            <button type="button" class="ghost-btn" id="clearKeysBtn">Clear Keys</button>
+            <button type="submit" class="primary-btn">Save Settings</button>
+          </div>
+          <p class="save-feedback hidden" id="settingsFeedback">Settings saved to browser storage.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>CineVault</strong> — Universal Movie &amp; Web Series Encyclopedia</p>
+      <p class="footer-meta">Powered by Curated Vault, TVMaze API, Wikipedia Live Infoboxes, and optional TMDB / OMDb enrichment.</p>
+    </div>
+  </footer>
+
+  <script defer src="data.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
